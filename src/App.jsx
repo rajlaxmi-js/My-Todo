@@ -1,16 +1,16 @@
 import React, { useState } from 'react'
-import Incre from './incre'
-import Decre from './decre'
-import Count from './count'
+import List from './component/List'
+import Input from './component/Input'
+import './index.css'
+
 
 const App = () => {
-  const[num, setCount ]=useState(5)
+  const [todos, setTodos]=useState([])
   return (
-    <div>
-     <Incre setCount={setCount}></Incre> 
-          <Count num={num}></Count>
-
-     <Decre setCount={setCount}></Decre>
+    <div className='container'>
+      <h1>My Todo</h1>
+      <Input setTodos={setTodos}todos={todos}></Input>
+      <List todos ={todos}></List>
     </div>
   )
 }
