@@ -1,24 +1,33 @@
 import React from 'react'
 
-const List = ({todos}) => {
-  // console.log(todos)
+const List = ({ todos, setTodos,setText,setEditId}) => {
   return (
-    
-      <>
-        {
-          todos.length === 0 ?(
-          <p>no todos yet!</p>
-        ):(
-                    <ul>
-            {todos.map((ele, index) => (
-              <li key={index}>{ele}</li>
-            ))}
-          </ul>
-        )
-      }
+    <>
+      <ul>
+        {todos.map((ele) => (
+          <div key={ele.id}>
+            <li >{ele.text}</li>
+
+            <button onClick={() =>{
+             setText(ele.text)
+             setEditId(ele.id)
+            
+             } }>
+              Edit
+            </button>
+
+            <button
+              onClick={() => {
+                setTodos(todos.filter(e => e.id !== ele.id))
+              }}
+            >
+              Delete
+            </button>
+          </div>
+        ))}
+      </ul>
     </>
   )
 }
-
 
 export default List

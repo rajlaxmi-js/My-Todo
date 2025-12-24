@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 
-const Input = ({setTodos,todos}) => {
-  const[text,setText] = useState('')
+const Input = ({setTodos,todos,text,setText,editId,setEditId}) => {
+
   
 return (
     <div className='input-box'>
@@ -10,14 +10,32 @@ return (
        value={text}
         type='text' 
         placeholder="Enter your Todo.."
-        onChange={(e)=>{
+         onChange={(e)=>{
                   setText(e.target.value)
                   }}/>
+                  
     
       <button onClick={()=>{
-        setTodos([...todos,text])
+        if(text.trim()==""){
+          return
+        }
+      if(editId){
+        setTodos(todos.map(todos =>
+          todos.id==editId ?{...todos,text}:todos
+        ))
+        setEditId(null)
+        editId('')
+      }else{
+        setTodos([...todos,{id:Date.now(),text}])
         setText('')
-      }}>Add</button>
+      }
+       
+      
+        
+
+      }}>{
+        editId? "Update":"Add"
+      }</button>
     </div>
   )
 }
